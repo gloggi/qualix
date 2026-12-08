@@ -1,5 +1,8 @@
 # Journal des modifications
 
+##### Dezember 2026
+- Correction d'un bug : l'importation de blocs eCamp v3 a été adaptée à la nouvelle mise en page d'eCamp v3
+
 ##### Septembre 2026
 - Correction de l'import des listes d'activités eCamp v3 pour les cours en langue anglaise. L'analyse de date utilise désormais correctement le format JJ.MM.AAAA pour toutes les langues [#411](https://github.com/gloggi/qualix/issues/411)
 

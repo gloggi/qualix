@@ -1,5 +1,8 @@
 # Changelog
 
+##### Dezember 2026
+- Bugfix: eCamp v3 Block-Import auf neues LAyout von eCamp v3 angepasst
+
 ##### September 2026
 - Bugfix: eCamp v3 Blockplan-Import für englischsprachige Kurse [#411](https://github.com/gloggi/qualix/issues/411)
 
