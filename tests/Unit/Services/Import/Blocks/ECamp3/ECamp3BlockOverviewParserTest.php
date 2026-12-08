@@ -22,6 +22,27 @@ class ECamp3BlockOverviewParserTest extends TestCase
         return base_path('tests/resources/' . $filename);
     }
 
+    public function test_shouldParseECamp3BlockOverview_NewLayout()
+    {
+        $filePath = $this->getFilePath('ecamp3_newLayout.pdf');
+
+        if (!file_exists($filePath)) {
+            $this->markTestSkipped('File ecamp3_newLayout.pdf not found in tests/resources');
+        }
+
+        /** @var Collection $result */
+        $result = $this->parser->parse($filePath);
+
+        $this->assertEquals([
+            ['full_block_number' => '1.1', 'day_number' => 1, 'block_number' => 1, 'name' => 'Erster Block', 'block_date' => '05.07.2025'],
+            ['full_block_number' => '1.2', 'day_number' => 1, 'block_number' => 2, 'name' => 'dritter Block am gleichen Tag', 'block_date' => '05.07.2025'],
+            ['full_block_number' => '2.1', 'day_number' => 2, 'block_number' => 1, 'name' => 'neuer block am Tag darauf', 'block_date' => '06.07.2025'],
+            ['full_block_number' => '2.2', 'day_number' => 2, 'block_number' => 2, 'name' => 'abcdefghijklmnopqrstuvwxyzabcdef', 'block_date' => '06.07.2025'],
+            ['full_block_number' => '3.1', 'day_number' => 3, 'block_number' => 1, 'name' => 'RF Schluss', 'block_date' => '07.07.2025'],
+            ['full_block_number' => '3.2', 'day_number' => 3, 'block_number' => 2, 'name' => 'Emojis', 'block_date' => '07.07.2025'],
+        ], array_values($result->all()));
+    }
+
     public function test_shouldParseECamp3BlockOverview_German()
     {
         $filePath = $this->getFilePath('ecamp3_de.pdf');
